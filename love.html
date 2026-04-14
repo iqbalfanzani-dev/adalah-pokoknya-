@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>untuk bebeyyyy 💖</title>
+
+<style>
+body { margin:0; font-family:Arial; overflow:hidden; }
+
+/* PROGRESS */
+.progress {
+    position: fixed;
+    top:0;
+    height:5px;
+    background:white;
+    width:0%;
+    z-index:10;
+}
+
+/* SLIDE */
+.slide {
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    opacity:0;
+    transition:0.8s;
+    pointer-events:none;
+}
+.active { opacity:1; pointer-events:auto; }
+
+/* THEME */
+.slide1 { background: linear-gradient(#ff9a9e,#fecfef); }
+.slide2 { background: linear-gradient(#fbc2eb,#fdaecb); }
+.slide3 { background: linear-gradient(#ffc3a0,#ffafbd); }
+.slide4 { background: linear-gradient(#ff758c,#ff7eb3); }
+.slide5 { background: linear-gradient(#c9184a,#ff4d6d); }
+
+/* BUTTON */
+button {
+    padding:12px 25px;
+    border-radius:20px;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    margin:10px;
+    cursor:pointer;
+}
+
+/* NAV */
+.nav {
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+/* NO BUTTON */
+#noBtn { position:absolute; }
+
+/* GIFT */
+.gift {
+    width:90px;
+    height:90px;
+    background:#ff4d6d;
+    border-radius:10px;
+    margin:10px;
+    cursor:pointer;
+    position:relative;
+}
+.gift::before {
+    content:'';
+    position:absolute;
+    width:100%;
+    height:15px;
+    background:white;
+    top:40%;
+}
+.gift::after {
+    content:'';
+    position:absolute;
+    width:15px;
+    height:100%;
+    background:white;
+    left:40%;
+}
+
+/* POPUP */
+.popup {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    z-index:20;
+}
+
+/* FOTO */
+.popup img {
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid white;
+    box-shadow:0 0 20px pink,0 0 40px #ff4d6d;
+    margin:15px 0;
+    animation:fadeIn 0.6s;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:scale(0.8); }
+    to { opacity:1; transform:scale(1); }
+}
+
+/* ENDING */
+#ending {
+    font-size:3em;
+    animation:glow 1s infinite alternate, zoom 2s infinite;
+}
+@keyframes glow {
+    from { text-shadow:0 0 10px white; }
+    to { text-shadow:0 0 40px pink; }
+}
+@keyframes zoom {
+    50% { transform:scale(1.2); }
+}
+
+/* LOVE */
+.love {
+    position:fixed;
+    color:pink;
+    animation:floatUp 4s linear forwards;
+}
+@keyframes floatUp {
+    from { transform:translateY(100vh); }
+    to { transform:translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- SLIDE 1 -->
+<div class="slide slide1 active">
+<h1>kamu sayang aku ga? 😏</h1>
+<button onclick="startMusic(); nextSlide()">Iya 💖</button>
+<button id="noBtn">Tidak 😢</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide slide2">
+<h1>udah tahu jawabannya xixixi >< 💕</h1>
+<div class="nav">
+<button onclick="prevSlide()">⬅️</button>
+<button onclick="nextSlide()">➡️</button>
+</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide slide3">
+<h1>Bebeyy hari ini gimana? 😊</h1>
+
+<button onclick="answerMood('happy')">😊 Senang</button>
+<button onclick="answerMood('normal')">🙂 Biasa</button>
+<button onclick="answerMood('tired')">😴 Capek</button>
+
+<p id="responseText"></p>
+
+<div class="nav">
+<button onclick="prevSlide()">⬅️</button>
+<button onclick="nextSlide()">➡️</button>
+</div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide slide4">
+<h1>open the gift 🎁</h1>
+
+<div>
+<div class="gift" onclick="showPopup(0)"></div>
+<div class="gift" onclick="showPopup(1)"></div>
+<div class="gift" onclick="showPopup(2)"></div>
+<div class="gift" onclick="showPopup(3)"></div>
+</div>
+
+<div class="nav">
+<button onclick="prevSlide()">⬅️</button>
+<button onclick="nextSlide()">➡️</button>
+</div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide slide5">
+<h1 id="ending">I LOVE YOU BEBEEYYY 💖</h1>
+<div class="nav">
+<button onclick="prevSlide()">⬅️</button>
+<button onclick="goFirst()">🔄</button>
+</div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<p id="popupText"></p>
+<img id="popupImg">
+<button onclick="closePopup()">Tutup</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="popSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="bgMusic" loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let current=0;
+
+/* MUSIC START */
+function startMusic(){
+    let music=document.getElementById("bgMusic");
+    music.volume=0.3;
+    music.play();
+}
+
+function showSlide(i){
+slides.forEach(s=>s.classList.remove("active"));
+slides[i].classList.add("active");
+progress.style.width=((i+1)/slides.length)*100+"%";
+
+if(i===4){
+confetti();
+love();
+}
+}
+
+function nextSlide(){ if(current<slides.length-1){ current++; showSlide(current);} }
+function prevSlide(){ if(current>0){ current--; showSlide(current);} }
+function goFirst(){ current=0; showSlide(current); }
+
+/* NO KABUR */
+noBtn.onmouseover=()=>{
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+};
+
+/* MOOD */
+function answerMood(type){
+let t={
+happy:"ikut senang juga 🥰",
+normal:"bebeyy tetap hebat 💖",
+tired:"sini aku peluk 🫂"
+};
+responseText.innerText=t[type];
+}
+
+/* POPUP */
+let texts=[
+"Ini momen favorit aku 💖",
+"lucu banget 😆",
+"mau pelukkk bebeyyy 🫂",
+"love u bebeyyy ❤️"
+];
+
+let imgs=[
+"Foto 4.jpg",
+"Foto 1.jpg",
+"Foto 2.jpg",
+"Foto 3.jpg"
+];
+
+function showPopup(i){
+popup.style.display="flex";
+popupText.innerText=texts[i];
+popupImg.src=imgs[i];
+popSound.play();
+}
+
+/* CLOSE */
+function closePopup(){
+popup.style.display="none";
+}
+
+/* CONFETTI */
+function confetti(){
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.style.position="fixed";
+c.style.width="8px";
+c.style.height="8px";
+c.style.background="pink";
+c.style.top="0";
+c.style.left=Math.random()*100+"vw";
+document.body.appendChild(c);
+
+let fall=setInterval(()=>{
+c.style.top=parseFloat(c.style.top)+5+"px";
+if(parseFloat(c.style.top)>window.innerHeight){
+clearInterval(fall);
+c.remove();
+}
+},30);
+}
+}
+
+/* LOVE */
+function love(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="love";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+},200);
+}
+</script>
+
+</body>
+</html>
